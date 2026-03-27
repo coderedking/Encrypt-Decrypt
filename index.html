@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AES Encryption–Decryption Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="app-shell">
+    <section class="hero-card glass">
+      <div class="hero-copy">
+        <span class="badge">AES-256 • Web Crypto API • Netlify Ready</span>
+        <h1>Encryption–Decryption Tool</h1>
+        <p>
+          Encrypt and decrypt text securely in the browser using AES-GCM with a password-derived key.
+          No backend. No drama. Your data stays on your device unless you copy it somewhere else like the inventive mammal you are.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat glass-lite">
+          <span class="stat-label">Mode</span>
+          <strong>AES-GCM</strong>
+        </div>
+        <div class="stat glass-lite">
+          <span class="stat-label">Key Size</span>
+          <strong>256-bit</strong>
+        </div>
+        <div class="stat glass-lite">
+          <span class="stat-label">Runtime</span>
+          <strong>Client-Side</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-grid">
+      <div class="panel glass">
+        <div class="panel-head">
+          <h2>Encrypt</h2>
+          <p>Convert plain text into secure encrypted output.</p>
+        </div>
+
+        <label for="plainText">Plain Text</label>
+        <textarea id="plainText" placeholder="Enter the text you want to encrypt..."></textarea>
+
+        <label for="encryptPassword">Password</label>
+        <div class="input-wrap">
+          <input id="encryptPassword" type="password" placeholder="Enter a strong password" />
+          <button class="toggle-btn" data-target="encryptPassword" type="button">Show</button>
+        </div>
+
+        <button id="encryptBtn" class="primary-btn" type="button">Encrypt Text</button>
+
+        <label for="encryptedOutput">Encrypted Output</label>
+        <textarea id="encryptedOutput" readonly placeholder="Encrypted text will appear here..."></textarea>
+
+        <div class="action-row">
+          <button id="copyEncryptedBtn" class="secondary-btn" type="button">Copy Output</button>
+          <button id="clearEncryptBtn" class="ghost-btn" type="button">Clear</button>
+        </div>
+      </div>
+
+      <div class="panel glass">
+        <div class="panel-head">
+          <h2>Decrypt</h2>
+          <p>Recover original text using the same password.</p>
+        </div>
+
+        <label for="cipherText">Encrypted Input</label>
+        <textarea id="cipherText" placeholder="Paste the encrypted text here..."></textarea>
+
+        <label for="decryptPassword">Password</label>
+        <div class="input-wrap">
+          <input id="decryptPassword" type="password" placeholder="Enter the same password used for encryption" />
+          <button class="toggle-btn" data-target="decryptPassword" type="button">Show</button>
+        </div>
+
+        <button id="decryptBtn" class="primary-btn" type="button">Decrypt Text</button>
+
+        <label for="decryptedOutput">Decrypted Output</label>
+        <textarea id="decryptedOutput" readonly placeholder="Decrypted text will appear here..."></textarea>
+
+        <div class="action-row">
+          <button id="copyDecryptedBtn" class="secondary-btn" type="button">Copy Output</button>
+          <button id="clearDecryptBtn" class="ghost-btn" type="button">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <div class="info-card glass">
+        <h3>How it works</h3>
+        <ul>
+          <li>Password is transformed into a cryptographic key using PBKDF2.</li>
+          <li>Text is encrypted with AES-GCM for confidentiality and integrity.</li>
+          <li>Salt, IV, and ciphertext are combined into a single Base64 payload.</li>
+        </ul>
+      </div>
+      <div class="info-card glass">
+        <h3>Deployment fit</h3>
+        <ul>
+          <li>Pure HTML, CSS, and JavaScript.</li>
+          <li>No server or database required.</li>
+          <li>Works directly on Netlify static hosting.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
